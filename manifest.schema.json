@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mod-hub/manifest.schema.json",
+  "title": "Mod catalog manifest",
+  "type": "object",
+  "required": ["schemaVersion", "games"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "name": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "games": { "type": "array", "items": { "$ref": "#/definitions/game" } }
+  },
+  "definitions": {
+    "semver": { "type": "string", "pattern": "^\\d+(\\.\\d+){0,2}$" },
+    "relPath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![\\\\/])(?!.*(^|[\\\\/])\\.\\.([\\\\/]|$))(?![A-Za-z]:)[^<>:\"|?*]*$"
+    },
+    "game": {
+      "type": "object",
+      "required": ["id", "title", "packs"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+        "title": { "type": "string", "minLength": 1 },
+        "titleTh": { "type": "string" },
+        "isNew": { "type": "boolean" },
+        "cover": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "image": { "type": "string", "pattern": "^https://[^\\s\"'()<>]+$" },
+            "gradient": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+            }
+          }
+        },
+        "ids": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "steam": { "type": "string", "pattern": "^\\d+$" },
+            "epic": { "type": "string" },
+            "gog": { "type": "string", "pattern": "^\\d+$" }
+          }
+        },
+        "exe": { "$ref": "#/definitions/relPath" },
+        "packs": { "type": "array", "items": { "$ref": "#/definitions/pack" } }
+      }
+    },
+    "pack": {
+      "type": "object",
+      "required": ["id", "kind", "version", "size", "sha256", "url", "files"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,79}$" },
+        "kind": { "enum": ["sub", "dub", "mod"] },
+        "lang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "desc": { "type": "string" },
+        "icon": { "enum": ["font", "menu", "load", "size", "box"] },
+        "version": { "$ref": "#/definitions/semver" },
+        "size": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["src", "dst"],
+            "additionalProperties": false,
+            "properties": {
+              "src": { "type": "string", "minLength": 1 },
+              "dst": { "$ref": "#/definitions/relPath" }
+            }
+          }
+        }
+      },
+      "if": { "properties": { "kind": { "const": "mod" } } },
+      "then": { "required": ["name"] }
+    }
+  }
+}
