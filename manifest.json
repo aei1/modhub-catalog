@@ -1,40 +1,6 @@
 {
   "schemaVersion": 1,
   "name": "ModHub catalog",
-  "updatedAt": "2026-12-10T12:00:00Z",
-  "games": [
-    {
-      "id": "card-cultivation",
-      "title": "Card Cultivation",
-      "titleTh": "Card Cultivation",
-      "isNew": true,
-      "cover": {
-        "gradient": [
-          "#1f6feb",
-          "#0b1a33"
-        ]
-      },
-      "ids": {
-        "steam": "2963600"
-      },
-      "exe": "CardCultivation.exe",
-      "packs": [
-        {
-          "id": "card-cultivation-th-sub",
-          "kind": "sub",
-          "lang": "th",
-          "version": "1.0.0",
-          "size": 10248713,
-          "sha256": "1012376cd276a60808bdef86d8b5e69c16441d3e9719bd7f0e49e39ccc327c84",
-          "url": "https://github.com/aei1/modhub-catalog/releases/download/test-cc-thai/cc-thai-1.0.0.zip",
-          "files": [
-            {
-              "src": "CardCultivation_Data/",
-              "dst": "CardCultivation_Data/"
-            }
-          ]
-        }
-      ]
-    }
-  ]
+  "updatedAt": "2026-12-11T11:44:46Z",
+  "games": []
 }
