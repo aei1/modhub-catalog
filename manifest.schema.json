@@ -6,6 +6,7 @@
   "required": ["schemaVersion", "games"],
   "properties": {
     "schemaVersion": { "const": 1 },
+    "minAppVersion": { "type": "string", "pattern": "^\\d+(\\.\\d+){0,3}$" },
     "name": { "type": "string" },
     "updatedAt": { "type": "string" },
     "games": { "type": "array", "items": { "$ref": "#/definitions/game" } }
