@@ -20,7 +20,6 @@
     "game": {
       "type": "object",
       "required": ["id", "title", "packs"],
-      "additionalProperties": false,
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
         "title": { "type": "string", "minLength": 1 },
@@ -28,8 +27,7 @@
         "isNew": { "type": "boolean" },
         "cover": {
           "type": "object",
-          "additionalProperties": false,
-          "properties": {
+              "properties": {
             "image": { "type": "string", "pattern": "^https://[^\\s\"'()<>]+$" },
             "gradient": {
               "type": "array",
@@ -41,21 +39,25 @@
         },
         "ids": {
           "type": "object",
-          "additionalProperties": false,
-          "properties": {
+              "properties": {
             "steam": { "type": "string", "pattern": "^\\d+$" },
             "epic": { "type": "string" },
             "gog": { "type": "string", "pattern": "^\\d+$" }
           }
         },
         "exe": { "$ref": "#/definitions/relPath" },
+        "installDirNames": {
+          "description": "Optional fallback for detection: install folder names (one segment) looked up in Steam steamapps/common and Epic install folders when no store id matches",
+          "type": "array",
+          "maxItems": 8,
+          "items": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^(?!..?$)[^\\/:*?\"<>|]+$" }
+        },
         "packs": { "type": "array", "items": { "$ref": "#/definitions/pack" } }
       }
     },
     "pack": {
       "type": "object",
       "required": ["id", "kind", "version", "size", "sha256", "url", "files"],
-      "additionalProperties": false,
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,79}$" },
         "kind": { "enum": ["sub", "dub", "mod"] },
@@ -63,6 +65,7 @@
         "name": { "type": "string", "minLength": 1 },
         "desc": { "type": "string" },
         "icon": { "enum": ["font", "menu", "load", "size", "box"] },
+        "allowBinary": { "type": "boolean", "description": "true = this pack may write executable / script / shortcut file types (.exe .dll .bat .js ...). Default false. Never allows overwriting the game exe." },
         "version": { "$ref": "#/definitions/semver" },
         "size": { "type": "integer", "minimum": 0 },
         "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
@@ -73,8 +76,7 @@
           "items": {
             "type": "object",
             "required": ["src", "dst"],
-            "additionalProperties": false,
-            "properties": {
+                  "properties": {
               "src": { "type": "string", "minLength": 1 },
               "dst": { "$ref": "#/definitions/relPath" }
             }
